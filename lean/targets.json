@@ -24,6 +24,30 @@
           "value": "确定精确值域给出了适用于所有奇数比特态的最优界，并刻画了全部可达到的值。"
         }
       },
+      "review": {
+        "boundary_cases": "Oddness implies a positive count and includes n = 1. The closed interval includes both endpoints. Positive semidefiniteness permits singular states.",
+        "correspondence": {
+          "conclusion": "The invariant range equals the image in the complex numbers of the real closed interval from negative one half to zero.",
+          "correspondence": "The finite type of binary strings indexes the computational basis. The tensor product is encoded entrywise. Set equality expresses both inclusion and attainment.",
+          "definitions": "Definition 12 on page 7 gives the two-dimensional Levi-Civita matrix and its n-fold tensor product. Equation (54) on page 8 gives the trace with ordinary transpose.",
+          "hypotheses": "For every odd natural n, quantify over all positive semidefinite complex matrices of size 2^n by 2^n with trace one.",
+          "reviewer": "site-review-bDh5gcjP29-V7Z1pJThbILspDsJEZr5QSMbN_1FSxsc",
+          "scope": "The manuscript formalizes the full odd-count conjecture in the direction stated by the original authors. The separate prior solution proves that proposition.",
+          "source_statement": "Cheng and Chen, arXiv:2605.19530v2, Section 3.3, printed and PDF page 14, Conjecture 24, state the full range for arbitrary states at odd qubit counts."
+        },
+        "dependencies": "The proposition uses Mathlib matrices, finite products, positive semidefiniteness, transpose, trace and real-to-complex coercion. The proof cites the fixed upstream result separately.",
+        "domains": "The qubit count is a natural number, state entries and invariant values are complex, and the interval endpoints and parameter are real before the coercion.",
+        "evidence": {
+          "audit_sha256": "ed5b827cffefe84b812d68ee2416c27b353bc5098a1cd5520a4c3704614fe964",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2abb22b12747d9617b96caae39a1b5957caf622a589bce9075f7a36a573a710f"
+        },
+        "nonvacuity": "For each admissible n there is a unit computational-basis vector, whose projector is a trace-one positive semidefinite matrix. Lemma 22 places its invariant at zero.",
+        "preparer": "site-publication-9a31805b251db64f537b6495eb07558e1bbe021b",
+        "reviewer": "site-review-bDh5gcjP29-V7Z1pJThbILspDsJEZr5QSMbN_1FSxsc",
+        "source_sha256": "f49cea494dd4f3c1adbcf08ed19e261d6eabd7ef6db90cc01ac018da17861e59",
+        "target_digest": "1a4a07de14e40eb06ee74c464a729a346f55e109f368187eb6033466dea3889d"
+      },
       "source": {
         "authors": [
           "Yonggang Cheng",
@@ -35,7 +59,7 @@
         "revision": "9a31805b251db64f537b6495eb07558e1bbe021b",
         "sha256": "f49cea494dd4f3c1adbcf08ed19e261d6eabd7ef6db90cc01ac018da17861e59"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1a4a07de14e40eb06ee74c464a729a346f55e109f368187eb6033466dea3889d"
     }
   }
