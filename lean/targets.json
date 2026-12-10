@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-204631-DA0E-OddQubitLorentzInvariantRange",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a state $\\rho$, define its Lorentz invariant by\n\n\\[\nI_\\rho=\\operatorname{Tr}\\bigl(\\rho^{\\mathsf T}\\epsilon_n\\rho\\epsilon_n\\bigr).\n\\]\n\nHere $\\rho^{\\mathsf T}$ denotes the ordinary matrix transpose. For every positive odd integer $n$, prove or disprove that as $\\rho$ ranges over all $n$-qubit states, the set of values of $I_\\rho$ is exactly the closed real interval $[-\\tfrac12,0]$, viewed inside $\\mathbb{C}$. This asks both whether all invariant values lie in the interval and whether every point of the interval is attained.",
+          "title": "Cheng–Chen’s conjecture on the Lorentz invariant range for odd numbers of qubits",
+          "value": "The exact range gives sharp bounds for every odd-qubit state and identifies all attainable values."
+        },
+        "zh": {
+          "statement": "对态 $\\rho$，定义其洛伦兹不变量\n\n\\[\nI_\\rho=\\operatorname{Tr}\\bigl(\\rho^{\\mathsf T}\\epsilon_n\\rho\\epsilon_n\\bigr).\n\\]\n\n其中 $\\rho^{\\mathsf T}$ 表示通常的矩阵转置。请证明或否证以下猜想。对每个正奇数 $n$，当 $\\rho$ 遍历所有 $n$ 量子比特态时，$I_\\rho$ 的值域恰为闭实区间 $[-\\tfrac12,0]$ 在 $\\mathbb{C}$ 中的像。 也就是说，要判断所有不变量值是否都落在该区间内，以及区间内每个值是否都能取到。",
+          "title": "Cheng–Chen 关于奇数个量子比特的洛伦兹不变量值域猜想",
+          "value": "确定精确值域给出了适用于所有奇数比特态的最优界，并刻画了全部可达到的值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yonggang Cheng",
+          "Lin Chen"
+        ],
+        "locator": "arXiv:2605.19530v2, Section 3.3, page 14, Conjecture 24. Definition 12 is on page 7 and Equation (54) is on page 8.",
+        "path": "README.md",
+        "prior_credit": "Yonggang Cheng and Lin Chen posed Conjecture 24 and treated pure and rank-two states in Lemmas 22–23. The Trureturing Lean formalization uses the Breuer positive-map estimate and proves both containment and attainment for the full range.",
+        "revision": "9a31805b251db64f537b6495eb07558e1bbe021b",
+        "sha256": "f49cea494dd4f3c1adbcf08ed19e261d6eabd7ef6db90cc01ac018da17861e59"
+      },
+      "state": "preparing",
+      "target_digest": "1a4a07de14e40eb06ee74c464a729a346f55e109f368187eb6033466dea3889d"
+    }
+  }
 }
