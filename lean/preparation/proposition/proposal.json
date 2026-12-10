@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive odd integer $n$, prove or disprove that as $\\rho$ ranges over all $n$-qubit states",
+      "id": "odd-qubit-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, Odd n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n$ be a positive odd integer. An $n$-qubit state is a positive semidefinite matrix $\\rho$ in $\\mathbb{C}^{2^n\\times 2^n}$ with trace one.",
+      "id": "density-matrices",
+      "lean_fragment": "    let isState (ρ : Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ) : Prop :=\n      ρ.PosSemidef ∧ ρ.trace = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the computational basis, set\n\n\\[\n\\epsilon=\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix},\n\\qquad \\epsilon_n=\\epsilon^{\\otimes n}.",
+      "id": "levi-civita-symbol",
+      "lean_fragment": "    let ε : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; -1, 0]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\qquad \\epsilon_n=\\epsilon^{\\otimes n}.\n\\]\n\nHere the tensor power consists of $n$ copies of the two-dimensional Levi-Civita matrix.",
+      "id": "tensor-power",
+      "lean_fragment": "    let εn : Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ :=\n      fun i j => ∏ k : Fin n, ε (i k) (j k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a state $\\rho$, define its Lorentz invariant by\n\n\\[\nI_\\rho=\\operatorname{Tr}\\bigl(\\rho^{\\mathsf T}\\epsilon_n\\rho\\epsilon_n\\bigr).\n\\]\n\nHere $\\rho^{\\mathsf T}$ denotes the ordinary matrix transpose.",
+      "id": "invariant-formula",
+      "lean_fragment": "    let invariant (ρ : Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ) : ℂ :=\n      (ρᵀ * εn * ρ * εn).trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the set of values of $I_\\rho$ is exactly the closed real interval $[-\\tfrac12,0]$, viewed inside $\\mathbb{C}$. This asks both whether all invariant values lie in the interval",
+      "id": "range-containment",
+      "lean_fragment": "    {z : ℂ | ∃ ρ : Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ, isState ρ ∧ invariant ρ = z} =\n      (fun x : ℝ => (x : ℂ)) '' Set.Icc (-1 / 2 : ℝ) 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the set of values of $I_\\rho$ is exactly the closed real interval $[-\\tfrac12,0]$, viewed inside $\\mathbb{C}$. This asks both whether all invariant values lie in the interval and whether every point of the interval is attained.",
+      "id": "pointwise-attainment",
+      "lean_fragment": "    {z : ℂ | ∃ ρ : Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ, isState ρ ∧ invariant ρ = z} =\n      (fun x : ℝ => (x : ℂ)) '' Set.Icc (-1 / 2 : ℝ) 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9a31805b251db64f537b6495eb07558e1bbe021b",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes Conjecture 24 as equality of the range on all density matrices and the closed real interval embedded in the complex numbers.",
+      "credit": "Yonggang Cheng and Lin Chen proposed Conjecture 24 in arXiv:2605.19530v2. Their paper treats lower-rank cases. The fixed Trureturing declaration proves the complete conjecture.",
+      "motivation": "The exact values of the Lorentz invariant provide sharp, attainable bounds for every odd-qubit count.",
+      "statement": "For a state $\\rho$, define its Lorentz invariant by\n\n\\[\nI_\\rho=\\operatorname{Tr}\\bigl(\\rho^{\\mathsf T}\\epsilon_n\\rho\\epsilon_n\\bigr).\n\\]\n\nHere $\\rho^{\\mathsf T}$ denotes the ordinary matrix transpose. For every positive odd integer $n$, prove or disprove that as $\\rho$ ranges over all $n$-qubit states, the set of values of $I_\\rho$ is exactly the closed real interval $[-\\tfrac12,0]$, viewed inside $\\mathbb{C}$. This asks both whether all invariant values lie in the interval and whether every point of the interval is attained.",
+      "title": "Cheng–Chen’s conjecture on the Lorentz invariant range for odd numbers of qubits"
+    },
+    "zh": {
+      "contribution": "将猜想 24 表为集合等式，要求每个正奇数比特数下所有密度矩阵的不变量值域等于闭实区间在复数域中的像。",
+      "credit": "Yonggang Cheng 和 Lin Chen 在 arXiv:2605.19530v2 中提出猜想 24，并研究了低秩情形。固定的 Trureturing 声明证明完整猜想。",
+      "motivation": "确定洛伦兹不变量的精确值域，给出适用于每个正奇数量子比特数的最优界及全部可达值。",
+      "statement": "对态 $\\rho$，定义其洛伦兹不变量\n\n\\[\nI_\\rho=\\operatorname{Tr}\\bigl(\\rho^{\\mathsf T}\\epsilon_n\\rho\\epsilon_n\\bigr).\n\\]\n\n其中 $\\rho^{\\mathsf T}$ 表示通常的矩阵转置。请证明或否证以下猜想。对每个正奇数 $n$，当 $\\rho$ 遍历所有 $n$ 量子比特态时，$I_\\rho$ 的值域恰为闭实区间 $[-\\tfrac12,0]$ 在 $\\mathbb{C}$ 中的像。 也就是说，要判断所有不变量值是否都落在该区间内，以及区间内每个值是否都能取到。",
+      "title": "Cheng–Chen 关于奇数个量子比特的洛伦兹不变量值域猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-204631-DA0E-OddQubitLorentzInvariantRange",
+  "review_scope": {
+    "boundary_cases": "Oddness implies a positive count and includes n = 1. The closed interval includes both endpoints. Positive semidefiniteness permits singular states.",
+    "correspondence": {
+      "conclusion": "The invariant range equals the image in the complex numbers of the real closed interval from negative one half to zero.",
+      "correspondence": "The finite type of binary strings indexes the computational basis. The tensor product is encoded entrywise. Set equality expresses both inclusion and attainment.",
+      "definitions": "Definition 12 on page 7 gives the two-dimensional Levi-Civita matrix and its n-fold tensor product. Equation (54) on page 8 gives the trace with ordinary transpose.",
+      "hypotheses": "For every odd natural n, quantify over all positive semidefinite complex matrices of size 2^n by 2^n with trace one.",
+      "reviewer": "site-review-bDh5gcjP29-V7Z1pJThbILspDsJEZr5QSMbN_1FSxsc",
+      "scope": "The manuscript formalizes the full odd-count conjecture in the direction stated by the original authors. The separate prior solution proves that proposition.",
+      "source_statement": "Cheng and Chen, arXiv:2605.19530v2, Section 3.3, printed and PDF page 14, Conjecture 24, state the full range for arbitrary states at odd qubit counts."
+    },
+    "dependencies": "The proposition uses Mathlib matrices, finite products, positive semidefiniteness, transpose, trace and real-to-complex coercion. The proof cites the fixed upstream result separately.",
+    "domains": "The qubit count is a natural number, state entries and invariant values are complex, and the interval endpoints and parameter are real before the coercion.",
+    "nonvacuity": "For each admissible n there is a unit computational-basis vector, whose projector is a trace-one positive semidefinite matrix. Lemma 22 places its invariant at zero.",
+    "preparer": "site-publication-9a31805b251db64f537b6495eb07558e1bbe021b",
+    "reviewer": "site-review-bDh5gcjP29-V7Z1pJThbILspDsJEZr5QSMbN_1FSxsc",
+    "source_sha256": "f49cea494dd4f3c1adbcf08ed19e261d6eabd7ef6db90cc01ac018da17861e59",
+    "target_digest": "1a4a07de14e40eb06ee74c464a729a346f55e109f368187eb6033466dea3889d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yonggang Cheng",
+      "Lin Chen"
+    ],
+    "locator": "arXiv:2605.19530v2, Section 3.3, page 14, Conjecture 24. Definition 12 is on page 7 and Equation (54) is on page 8.",
+    "path": "README.md",
+    "prior_credit": "Yonggang Cheng and Lin Chen posed Conjecture 24 and treated pure and rank-two states in Lemmas 22–23. The Trureturing Lean formalization uses the Breuer positive-map estimate and proves both containment and attainment for the full range.",
+    "revision": "9a31805b251db64f537b6495eb07558e1bbe021b",
+    "sha256": "f49cea494dd4f3c1adbcf08ed19e261d6eabd7ef6db90cc01ac018da17861e59"
+  },
+  "source_digest": "f49cea494dd4f3c1adbcf08ed19e261d6eabd7ef6db90cc01ac018da17861e59",
+  "sources": {
+    "README.md": {
+      "sha256": "f49cea494dd4f3c1adbcf08ed19e261d6eabd7ef6db90cc01ac018da17861e59"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, Odd n →\n    let ε : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; -1, 0]\n    let εn : Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ :=\n      fun i j => ∏ k : Fin n, ε (i k) (j k)\n    let isState (ρ : Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ) : Prop :=\n      ρ.PosSemidef ∧ ρ.trace = 1\n    let invariant (ρ : Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ) : ℂ :=\n      (ρᵀ * εn * ρ * εn).trace\n    {z : ℂ | ∃ ρ : Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ, isState ρ ∧ invariant ρ = z} =\n      (fun x : ℝ => (x : ℂ)) '' Set.Icc (-1 / 2 : ℝ) 0\n",
+    "state": "preparing",
+    "target_digest": "1a4a07de14e40eb06ee74c464a729a346f55e109f368187eb6033466dea3889d"
+  },
+  "target_id": "proposition"
+}

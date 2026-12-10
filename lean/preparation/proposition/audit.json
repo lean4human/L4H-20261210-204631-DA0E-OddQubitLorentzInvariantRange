@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The universal quantifier includes the first admissible count n = 1.",
+      "clause": "odd-qubit-domain",
+      "conclusion": "Each eligible qubit count has its own equality of sets of invariant values.",
+      "definitions": "The qubit count indexes the computational basis through the type of n-bit strings.",
+      "dependencies": "The natural-number type and its parity predicate express the entire numerical domain.",
+      "hypotheses": "Odd n implies n is at least one. The hypothesis ranges over every positive odd count.",
+      "nonvacuity": "There are admissible counts, beginning with one, and a computational basis state at each count.",
+      "quantifiers": "The universal natural-number binder followed by Odd n covers each positive odd integer.",
+      "scope_and_credit": "Cheng and Chen quantify over arbitrary states at each odd count in Conjecture 24.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive semidefiniteness permits zero eigenvalues and therefore includes pure as well as mixed states.",
+      "clause": "density-matrices",
+      "conclusion": "The existential witness in the range set is precisely an n-qubit density matrix.",
+      "definitions": "The two index types each have 2^n elements. PosSemidef and unit trace express a density matrix.",
+      "dependencies": "Mathlib supplies complex matrices, positive semidefiniteness and trace in this finite basis.",
+      "hypotheses": "The only restrictions on the complex matrices are positive semidefiniteness and trace equal to one.",
+      "nonvacuity": "A computational-basis projector is positive semidefinite and has trace equal to one.",
+      "quantifiers": "For each admissible n, the range construction takes the invariant over every matrix satisfying isState.",
+      "scope_and_credit": "The density matrix in Section 2.4 and the arbitrary state in Conjecture 24 have this scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the tensor-power construction recovers this same two-by-two matrix.",
+      "clause": "levi-civita-symbol",
+      "conclusion": "The local matrix epsilon agrees entry by entry with the displayed matrix.",
+      "definitions": "The literal lists 0 and 1 in the first row and negative 1 and 0 in the second row.",
+      "dependencies": "The matrix literal is over the complex numbers with real integer entries.",
+      "hypotheses": "The computational basis of a single qubit has two elements indexed by Fin 2.",
+      "nonvacuity": "The ordered pair of basis labels 0 and 1 gives each row and column a concrete index.",
+      "quantifiers": "The same fixed two-dimensional matrix is used for every admissible n.",
+      "scope_and_credit": "Definition 12 on page 7 supplies the convention and the sign of both off-diagonal entries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1 the product has one factor. The parity hypothesis already excludes zero factors.",
+      "clause": "tensor-power",
+      "conclusion": "The product over Fin n yields the matrix of the tensor power epsilon to n factors.",
+      "definitions": "An entry of the n-fold Kronecker power is the product of the corresponding single-qubit entries.",
+      "dependencies": "The construction uses the preceding epsilon literal and a finite product indexed by qubits.",
+      "hypotheses": "The row and column bit strings use the same computational basis and qubit ordering.",
+      "nonvacuity": "The all-zero string and the all-one string exist in each admissible basis.",
+      "quantifiers": "For each fixed n, both indices range over all length-n binary strings.",
+      "scope_and_credit": "Definition 12 on page 7 gives the tensor product of n copies of epsilon.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the smallest admissible count n = 1, the four factors are all two-by-two matrices.",
+      "clause": "invariant-formula",
+      "conclusion": "The expression returns a complex trace, to which the range equality later applies.",
+      "definitions": "The ordinary transpose precedes epsilon_n, rho and epsilon_n in the product whose trace is taken.",
+      "dependencies": "The trace expression uses the local tensor power, matrix multiplication and Mathlib transpose.",
+      "hypotheses": "All factors are square matrices with the same finite row and column index types.",
+      "nonvacuity": "A pure state is available at each odd count and has invariant value zero by Lemma 22.",
+      "quantifiers": "The invariant is computed on each complex density matrix at the fixed value of n.",
+      "scope_and_credit": "Equation (54) on page 8 fixes this expression and uses T for the ordinary transpose.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The interval is closed at negative one half and zero, with no restriction on the state rank.",
+      "clause": "range-containment",
+      "conclusion": "The left-to-right inclusion enforces reality and both bounds, negative one half and zero.",
+      "definitions": "The left set is the invariant range. The right set is the image of the closed real interval in C.",
+      "dependencies": "The exact set equality entails this inclusion. The later upstream result supplies its proof.",
+      "hypotheses": "The state witness must satisfy the local density-matrix predicate and yield the specified complex value.",
+      "nonvacuity": "Pure states are in the quantified domain and furnish zero, as described in Lemma 22.",
+      "quantifiers": "For every odd n, an invariant value of any admissible state must belong to the embedded interval.",
+      "scope_and_credit": "This inclusion is one direction of the equality Cheng and Chen conjecture on page 14.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The existence assertion covers each endpoint and each intermediate value, including at n = 1.",
+      "clause": "pointwise-attainment",
+      "conclusion": "The right-to-left inclusion requires a state whose computed invariant is exactly the given point.",
+      "definitions": "Membership on the right is a complex coercion of a real point of Set.Icc.",
+      "dependencies": "This obligation follows from the reverse inclusion in the exact range equality.",
+      "hypotheses": "An admissible witness is positive semidefinite, has unit trace and may depend on n and the point.",
+      "nonvacuity": "The interval contains distinct endpoints. The cited result supplies witnesses for all of its points.",
+      "quantifiers": "For each odd n and each real point of the closed interval, there exists an admissible state.",
+      "scope_and_credit": "Attainment is the reverse direction of Cheng and Chen’s original range assertion in Conjecture 24.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2abb22b12747d9617b96caae39a1b5957caf622a589bce9075f7a36a573a710f",
+  "repository": "lean4human/L4H-20261210-204631-DA0E-OddQubitLorentzInvariantRange",
+  "reviewer_operation": "site-review-bDh5gcjP29-V7Z1pJThbILspDsJEZr5QSMbN_1FSxsc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full quantified statement on page 14 and its definitions on pages 7–8 are present in the frozen manuscript and Lean proposition. The correspondence covers the odd-count domain, all density matrices, the two Levi-Civita definitions, the ordinary-transpose trace and both directions of the range equality including the endpoints. The preserved actual request includes the same formulas and conditions in both languages. The separate upstream theorem proves this complete proposition.",
+  "source_digest": "f49cea494dd4f3c1adbcf08ed19e261d6eabd7ef6db90cc01ac018da17861e59",
+  "target_id": "proposition"
+}
